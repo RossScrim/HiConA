@@ -1,5 +1,7 @@
 import ttkbootstrap as tb
 
+from HiConA.Utilities.bootstrap import setup_env
+from HiConA.Utilities.OSEnvironmentalSetup import EnviromentalSetup
 from HiConA.Backend.HiConAWorkFlowHandler import HiConAWorkflowHandler
 from HiConA.Backend.ImageJ_singleton import ImageJSingleton
 from HiConA.Utilities.ConfigReader import ConfigReader
