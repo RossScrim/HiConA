@@ -1,4 +1,5 @@
 import os
+import sys
 import imagej
 import scyjava
 
@@ -13,10 +14,12 @@ class ImageJSingleton:
             plugins_dir = os.path.join(imagej_loc, "plugins")
             scyjava.config.add_option(f'-Dplugins.dir={plugins_dir}')
 
-            # headless mode is mandatory for macOS stability
-            cls._ij = imagej.init(imagej_loc, mode='')
+            # macros and stitching rely on WindowManager, so a GUI-capable mode is
+            # required; 'interactive' is the macOS-safe variant (no main-thread block)
+            mode = 'interactive' if sys.platform == 'darwin' else 'gui'
+            cls._ij = imagej.init(imagej_loc, mode=mode)
 
-            # show_ui logic is usually redundant in headless, but kept for compatibility
+            # hide any windows opened during initialisation
             cls.show_ui(False)
         return cls._ij
 
