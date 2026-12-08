@@ -14,9 +14,7 @@ class ImageJSingleton:
             plugins_dir = os.path.join(imagej_loc, "plugins")
             scyjava.config.add_option(f'-Dplugins.dir={plugins_dir}')
 
-            # macros and stitching rely on WindowManager, so a GUI-capable mode is
-            # required; 'interactive' is the macOS-safe variant (no main-thread block)
-            mode = 'interactive' if sys.platform == 'darwin' else 'gui'
+            mode = 'interactive'
             cls._ij = imagej.init(imagej_loc, mode=mode)
 
             # hide any windows opened during initialisation

@@ -23,12 +23,13 @@ def main():
 
     # Get selected measurements for processing, together with their xml_readers, which processes to run and the output directory for where to save processed data.
     all_files, all_xml_readers, processes, output_dir = HiConA.get_input()
+    system_enviroment = EnviromentalSetup().system_config
 
     print("Processing started!")
 
     # Process each meaurement
     for measurement_id in all_files.keys():
-        HiConAWorkflowHandler(all_xml_readers[measurement_id], all_files[measurement_id], processes, output_dir).run()
+        HiConAWorkflowHandler(all_xml_readers[measurement_id], all_files[measurement_id], processes, output_dir, system_enviroment).run()
     
     print("Processing finished!")
     

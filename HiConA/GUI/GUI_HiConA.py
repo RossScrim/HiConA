@@ -20,7 +20,6 @@ class HiConAGUI:
     """
     def __init__(self, window):
         self.master = window
-        self.system_enviroment = EnviromentalSetup()
         self._load_variables()
         self._initiate_window()
 
