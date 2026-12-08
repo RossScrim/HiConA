@@ -39,7 +39,7 @@ def setup_env():
 
     # 3. macOS Library Bridge (Fixes libjli.dylib error)
     if current_os == "Darwin" and os.environ.get('JAVA_HOME'):
-        libjli = os.path.join(os.environ['JAVA_HOME'], "lib", "jli")
+        libjli = os.path.join(os.environ['JAVA_HOME'], "lib")
         if os.path.exists(libjli):
             # Prepend to DYLD_LIBRARY_PATH
             existing = os.environ.get('DYLD_LIBRARY_PATH', '')
