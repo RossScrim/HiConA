@@ -25,7 +25,7 @@ def setup_env():
                 java_cmd = shutil.which("java")
                 if java_cmd:
                     # Climbs out of bin/java.exe to the root folder
-                    os.environ['JAVA_HOME'] = os.path.dirname(os.path.dirname(java_cmd))
+                    os.environ['JAVA_HOME'] = os.path.dirname(os.path.dirname(os.path.realpath(java_cmd)))
         except Exception:
             pass
 
