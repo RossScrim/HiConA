@@ -76,7 +76,7 @@ class HiConACellposeProcessor:
             start_time = time.time()
 
             # Run cellpose
-            model = models.Cellpose(gpu=True, model_type=self.cellpose_config["model"])
+            model = models.Cellpose(gpu=self.GPU_status, model_type=self.cellpose_config["model"])
 
             masks, flows, styles, diams = model.eval(
                 self.image,
